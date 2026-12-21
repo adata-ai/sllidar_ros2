@@ -46,6 +46,14 @@ def launch_setup(context: LaunchContext):
             name=lidar_config['node_name'],
             parameters=params,
             output='screen',
+            # The driver exits when the lidar does not answer at startup
+            # (e.g. "Can not start scan: 80008002" right after power-on,
+            # before the motor is up). Restart it so /scan comes back
+            # instead of staying down until the next reboot. The delay
+            # gives the motor time to spin up and avoids a tight restart
+            # loop when the lidar is unreachable.
+            respawn=True,
+            respawn_delay=2.0,
             remappings=[
                 ('scan', lidar_config['topic_name'])
             ]
