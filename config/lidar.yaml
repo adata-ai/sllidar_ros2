@@ -1,0 +1,31 @@
+# Both lidars on the AMR. Read by sllidar_ros2's amr_lidar.launch.py: one
+# filtered driver node (sllidar_node_filter) is started for each entry.
+#
+# The filter keeps the angles from angle_min_degrees to angle_max_degrees;
+# with angle_filter_inverted: true it removes that range instead.
+#
+# angle_compensate is left out on purpose: amr_lidar.launch.py does not pass it
+# to the node, which always runs with its default, false.
+
+lidar_configs:
+  - node_name: "front_lidar"
+    topic_name: "front_scan_ori"
+    frame_id: "front_laser"
+    udp_ip: "10.32.60.11"
+    udp_port: 8089
+    angle_min_degrees: -130.0
+    angle_max_degrees: 130.0
+    angle_filter_inverted: false
+    inverted: false
+    scan_mode: "Sensitivity"
+
+  - node_name: "rear_lidar"
+    topic_name: "rear_scan_ori"
+    frame_id: "rear_laser"
+    udp_ip: "10.32.60.12"
+    udp_port: 8089
+    angle_min_degrees: -130.0
+    angle_max_degrees: 130.0
+    angle_filter_inverted: false
+    inverted: false
+    scan_mode: "Standard"
