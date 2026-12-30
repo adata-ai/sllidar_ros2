@@ -82,7 +82,7 @@ ping -c 3 10.32.60.12   # rear
 ros2 launch sllidar_ros2 amr_lidar.launch.py
 ```
 
-要用自己的設定時，把 [config/example_two_lidar.yaml](config/example_two_lidar.yaml) 複製成新檔案再修改，啟動時用 `lidar_config_file` 指定它：
+要用自己的設定時，把 [config/lidar.yaml](config/lidar.yaml) 複製成新檔案再修改，啟動時用 `lidar_config_file` 指定它：
 
 ```bash
 ros2 launch sllidar_ros2 amr_lidar.launch.py \
