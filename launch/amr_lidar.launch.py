@@ -4,6 +4,7 @@ from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch.launch_context import LaunchContext
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
 
 def launch_setup(context: LaunchContext):
     """
@@ -63,18 +64,11 @@ def launch_setup(context: LaunchContext):
     return lidar_nodes
 
 def generate_launch_description():
-    config_root = LaunchConfiguration('config_root')
-
     # Declare the launch argument for the config file path
-    config_root_arg = DeclareLaunchArgument(
-        'config_root',
-        default_value='/home/adata/ros2_amr/service/config',
-        description='External config root path'
-    )
-
     config_file_arg = DeclareLaunchArgument(
         'lidar_config_file',
-        default_value=PathJoinSubstitution([config_root, 'lidar', 'lidar.yaml']),
+        default_value=PathJoinSubstitution(
+            [FindPackageShare('sllidar_ros2'), 'config', 'lidar.yaml']),
         description='Path to the YAML file containing LiDAR configurations.'
     )
 
@@ -84,7 +78,6 @@ def generate_launch_description():
 
     # Return a LaunchDescription with the argument and the OpaqueFunction
     return LaunchDescription([
-        config_root_arg,
         config_file_arg,
         nodes_from_config
     ])
