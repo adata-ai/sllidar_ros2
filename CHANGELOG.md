@@ -1,4 +1,13 @@
-## [Unreleased]
+## v2.0.0 — 2026-12-30
+
+**Type: feature**
+
+One command starts both AMR LiDARs without editing any file, and a LiDAR driver that exits comes back by itself after 2 seconds.
+
+- **Version:** 1.1.0 → 2.0.0 (MAJOR). The launch argument `config_root` is removed; pass `lidar_config_file` instead. Topics are unchanged.
+- **Verified on the robot:** AMR50 nurse, 2026-12-30, both scans at 10 Hz. **Tested off the robot only:** the automatic restart.
+
+Changes:
 
 - `amr_lidar.launch.py` now reads the package's own `config/lidar.yaml` by default, so
   it starts without arguments. The `config_root` argument is removed; pass
@@ -6,6 +15,15 @@
 - `amr_lidar.launch.py` restarts a lidar node 2 s after it exits.
 - Remove `config/example_two_lidar.yaml`; `config/lidar.yaml` starts both lidars.
 - Remove `adata_modify_how_to_use.md`; its launch command no longer exists.
+
+**類型：功能**
+
+一個指令就能啟動 AMR 的兩顆 LiDAR，不用改檔案。LiDAR 驅動結束時，2 秒後會自己重新啟動。
+
+- **版號：**1.1.0 → 2.0.0（MAJOR）。移除 launch 參數 `config_root`，改用 `lidar_config_file`。topic 不變。
+- **上車驗證：**AMR50 nurse，2026-12-30，兩個 scan 都是 10 Hz。**只在車外測過：**自動重啟。
+
+變更：
 
 - `amr_lidar.launch.py` 預設讀套件自帶的 `config/lidar.yaml`，不用加參數就能啟動。
   移除 `config_root` 參數；要用別的設定檔時，用 `lidar_config_file` 指定。
