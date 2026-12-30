@@ -1,3 +1,18 @@
+## [Unreleased]
+
+- `amr_lidar.launch.py` now reads the package's own `config/lidar.yaml` by default, so
+  it starts without arguments. The `config_root` argument is removed; pass
+  `lidar_config_file` to use another file.
+- `amr_lidar.launch.py` restarts a lidar node 2 s after it exits.
+- `config/example_two_lidar.yaml` now carries the AMR's lidar addresses and angles.
+- Remove `adata_modify_how_to_use.md`; its launch command no longer exists.
+
+- `amr_lidar.launch.py` 預設讀套件自帶的 `config/lidar.yaml`，不用加參數就能啟動。
+  移除 `config_root` 參數；要用別的設定檔時，用 `lidar_config_file` 指定。
+- `amr_lidar.launch.py` 在 LiDAR 節點結束 2 秒後自動重啟它。
+- `config/example_two_lidar.yaml` 改成 AMR 實際使用的 LiDAR IP 和角度。
+- 移除 `adata_modify_how_to_use.md`，裡面的啟動指令已經不存在。
+
 ## v1.1.0 — 2026-11-13
 
 | | |

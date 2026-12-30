@@ -18,7 +18,11 @@ AMR 上 Slamtec RPLIDAR S2E LiDAR 的 ROS 2 驅動。本 repo fork 自 [Slamtec/
 
 ## 執行環境
 
-以下指令都在 **container 裡**執行。container 的建立和進入方式見 `docker` repo 的 README，進入後會自動 source ROS 2 和 workspace。
+以下指令都在 **container 裡**執行。container 的建立和進入方式見 [amr_dev_docker](https://github.com/adata-ai/amr_dev_docker) 的 README（本文件稱為 `docker` repo），進入後會自動 source ROS 2 和 workspace。clone 時請把資料夾改名成 `docker`：
+
+```bash
+git clone -b main https://github.com/adata-ai/amr_dev_docker.git ~/amr_dev/docker
+```
 
 已經照 `docker` repo 的 README 做到編譯完成時，直接從[執行](#執行)開始。標示「（選做）」的步驟預設收起來，符合說明的情況時才需要展開。
 
@@ -72,16 +76,20 @@ ping -c 3 10.32.60.12   # rear
 
 ### 啟動兩顆 LiDAR
 
-`amr_lidar.launch.py` 會依照 [config/lidar.yaml](config/lidar.yaml) 啟動前、後兩顆 LiDAR。檔案裡的 IP 和掃描角度（±130°）都是 AMR 出廠時的固定設定，**請不要修改**。
+`amr_lidar.launch.py` 會依照 [config/lidar.yaml](config/lidar.yaml) 啟動前、後兩顆 LiDAR。檔案裡的 IP 和掃描角度（±130°）都是 AMR 出廠時的固定設定，**請不要修改這個檔案**。
 
-一定要指定 `lidar_config_file`，因為 launch 檔的預設路徑在你的機器上不存在：
+```bash
+ros2 launch sllidar_ros2 amr_lidar.launch.py
+```
+
+要用自己的設定時，把 [config/example_two_lidar.yaml](config/example_two_lidar.yaml) 複製成新檔案再修改，啟動時用 `lidar_config_file` 指定它：
 
 ```bash
 ros2 launch sllidar_ros2 amr_lidar.launch.py \
-    lidar_config_file:=$HOME/amr_dev/ros2_ws/src/sllidar_ros2/config/lidar.yaml
+    lidar_config_file:=$HOME/amr_dev/my_lidar.yaml
 ```
 
-repo 放在別的位置時，請改成實際路徑。這裡不能用 `~`，接在 `:=` 後面的 `~` 不會展開成家目錄。
+這裡不能用 `~`，接在 `:=` 後面的 `~` 不會展開成家目錄。
 
 ### 啟動後的輸出
 
@@ -126,6 +134,8 @@ ros2 topic hz /front_scan_ori
 rviz2
 ```
 
+要同時看兩顆 LiDAR 和車體，先啟動 [amr_description](https://github.com/adata-ai/amr_description)，再把 **Fixed Frame** 設成 `base_link`。
+
 沒有機器人描述（URDF）時，兩個 frame 之間沒有 TF。要在 RViz 看單顆 LiDAR，把 **Fixed Frame** 設成它的 frame（例如 `front_laser`），按 **Add**，在 **By display type** 選 **LaserScan**，再把它的 **Topic** 選成該 LiDAR 的 topic（例如 `/front_scan_ori`）。
 
 RViz 的顯示如下，LaserScan 的 **Size (m)** 設成 `0.05`，點會比較清楚；右側 **Views** 的 **Type** 選 **TopDownOrtho**，從正上方往下看。左上的 `No tf data` 警告是因為沒有 URDF，不影響顯示。
@@ -142,7 +152,7 @@ RViz 的顯示如下，LaserScan 的 **Size (m)** 設成 `0.05`，點會比較�
 
 | 症狀 | 處理方式 |
 |---|---|
-| 節點啟動後就結束 | LiDAR 連不上。先 `ping` 它的 IP，再重新 launch |
+| 節點一直結束又重啟 | LiDAR 連不上。先 `ping` 它的 IP，確認 LiDAR 有上電、網路線有接好。連得上之後會自動恢復，不用重新 launch |
 | `ping` 不到 LiDAR | 用 `ip -br addr` 確認電腦有和 LiDAR 同網段的 IP，例如 `10.32.60.10` |
 | 找不到 yaml（`No such file or directory`） | 接在 `:=` 後面的路徑不能用 `~`，要寫成 `$HOME`，並確認檔案存在 |
 | RViz 開了，但沒有點 | **Fixed Frame** 還是 `map`，要改成 `front_laser` 或 `rear_laser` |
@@ -150,7 +160,7 @@ RViz 的顯示如下，LaserScan 的 **Size (m)** 設成 `0.05`，點會比較�
 ## 已知限制
 
 - 只驗證過 RPLIDAR S2E，以及 `config/lidar.yaml` 的設定值。其他型號請參考原廠說明 [README_upstream.md](README_upstream.md)。
-- 啟動時連不上 LiDAR，節點會直接結束，不會自動重啟。確認 ping 得到之後，再重新 launch。
+- 啟動時連不上 LiDAR，節點會結束，並每隔 2 秒自動重啟，直到連上為止。
 
 ## 授權
 
